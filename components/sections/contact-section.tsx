@@ -108,10 +108,10 @@ export const ContactSection = () => {
               </a>
             </div>
             <div className="flex gap-4">
-              <a href="#" className="hover:text-foreground">
+              <a href="/privacy" className="hover:text-foreground">
                 Privacy Policy
               </a>
-              <a href="#" className="hover:text-foreground">
+              <a href="/terms" className="hover:text-foreground">
                 Terms
               </a>
             </div>

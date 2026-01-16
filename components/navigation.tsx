@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react"
 import { contactInfo } from "@/lib/data"
 import { Icon } from "./icon"
+import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -14,6 +16,8 @@ const navLinks = [
 
 export const Navigation = () => {
   const [activeSection, setActiveSection] = useState("home")
+  const pathname = usePathname()
+  const router = useRouter()
 
   useEffect(() => {
     const sections = navLinks.map((link) => link.href.substring(1)) // Remove #
@@ -70,12 +74,18 @@ export const Navigation = () => {
 
   return (
     <nav className="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl z-50 flex justify-between items-center px-6 py-4 rounded-2xl border bg-background/80 backdrop-blur-xl border-border shadow-lg shadow-black/10">
-      <a
-        href="#"
+      <Link
+        href="/"
         className="flex items-center gap-2 cursor-pointer group"
         onClick={(event) => {
           event.preventDefault()
-          window.scrollTo({ top: 0, behavior: "smooth" })
+          if (pathname === "/") {
+            // If already on home page, just scroll to top
+            window.scrollTo({ top: 0, behavior: "smooth" })
+          } else {
+            // If on a different page, navigate to home
+            router.push("/")
+          }
         }}
       >
         <div className="relative flex items-center justify-center w-9 h-9 transition-transform group-active:scale-95 bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 rounded-lg border border-border">
@@ -88,7 +98,7 @@ export const Navigation = () => {
             Network Solutions
           </span>
         </div>
-      </a>
+      </Link>
 
       <div className="hidden md:flex items-center gap-1 p-1 rounded-full border backdrop-blur-md bg-muted/60 border-border">
         {navLinks.map((link) => {
