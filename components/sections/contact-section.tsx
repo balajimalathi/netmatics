@@ -37,7 +37,7 @@ export const ContactSection = () => {
                   <Icon icon="lucide:phone" className="mt-1 text-emerald-500" />
                   <div>
                     <p className="text-foreground">Phone</p>
-                    <a href="tel:+61280000000" className="hover:text-emerald-400 transition-colors">
+                    <a href={`tel:${contactInfo.phone}`} className="hover:text-emerald-400 transition-colors">
                       {contactInfo.phone}
                     </a>
                   </div>

@@ -1,17 +1,75 @@
+"use client"
+
+import { useEffect, useState } from "react"
 import { contactInfo } from "@/lib/data"
 import { Icon } from "./icon"
 
 const navLinks = [
-  { label: "Home", href: "#home", active: true },
-  { label: "Overview", href: "#overview", active: false },
-  { label: "Services", href: "#services", active: false },
-  { label: "Features", href: "#features", active: false },
-  { label: "Contact", href: "#contact", active: false },
+  { label: "Home", href: "#home" },
+  { label: "Overview", href: "#overview" },
+  { label: "Services", href: "#services" },
+  { label: "Features", href: "#features" },
+  { label: "Contact", href: "#contact" },
 ]
 
 export const Navigation = () => {
+  const [activeSection, setActiveSection] = useState("home")
+
+  useEffect(() => {
+    const sections = navLinks.map((link) => link.href.substring(1)) // Remove #
+
+    const observerOptions = {
+      root: null,
+      rootMargin: "-20% 0px -70% 0px", // Trigger when section is in upper portion of viewport
+      threshold: 0,
+    }
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id)
+        }
+      })
+    }
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions)
+
+    // Observe all sections
+    sections.forEach((sectionId) => {
+      const element = document.getElementById(sectionId)
+      if (element) {
+        observer.observe(element)
+      }
+    })
+
+    // Set initial active section based on scroll position
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 100 // Offset for navbar
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const element = document.getElementById(sections[i])
+        if (element) {
+          const offsetTop = element.offsetTop
+          if (scrollPosition >= offsetTop) {
+            setActiveSection(sections[i])
+            break
+          }
+        }
+      }
+    }
+
+    // Check on mount and scroll
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", handleScroll)
+    }
+  }, [])
+
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 border-b bg-background/80 backdrop-blur-xl border-border">
+    <nav className="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl z-50 flex justify-between items-center px-6 py-4 rounded-2xl border bg-background/80 backdrop-blur-xl border-border shadow-lg shadow-black/10">
       <a
         href="#"
         className="flex items-center gap-2 cursor-pointer group"
@@ -33,32 +91,49 @@ export const Navigation = () => {
       </a>
 
       <div className="hidden md:flex items-center gap-1 p-1 rounded-full border backdrop-blur-md bg-muted/60 border-border">
-        {navLinks.map((link) => (
-          <a
-            key={link.label}
-            href={link.href}
-            className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all ${link.active
-                ? "text-foreground bg-muted hover:bg-muted/80"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+        {navLinks.map((link) => {
+          const sectionId = link.href.substring(1) // Remove #
+          const isActive = activeSection === sectionId
+          return (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={(e) => {
+                e.preventDefault()
+                const element = document.getElementById(sectionId)
+                if (element) {
+                  const navbarHeight = 100 // Account for floating navbar height + padding
+                  const elementPosition = element.getBoundingClientRect().top + window.pageYOffset
+                  const offsetPosition = elementPosition - navbarHeight
+                  window.scrollTo({ top: offsetPosition, behavior: "smooth" })
+                }
+              }}
+              className={`px-4 py-1.5 text-xs font-medium rounded-full transition-all ${
+                isActive
+                  ? "text-foreground bg-muted hover:bg-muted/80"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
               }`}
-          >
-            {link.label}
-          </a>
-        ))}
+            >
+              {link.label}
+            </a>
+          )
+        })}
       </div>
 
-      <div className="flex items-center gap-4">
-        <a
-          href="tel:+61280000000"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden lg:flex items-center gap-2 text-[11px] font-medium transition-all text-emerald-400 hover:text-emerald-300 active:scale-95"
+      <div className="flex items-center gap-4">  
+        <button
+          onClick={(e) => {
+            e.preventDefault()
+            const contactElement = document.getElementById("contact")
+            if (contactElement) {
+              const navbarHeight = 100 // Account for floating navbar height + padding
+              const elementPosition = contactElement.getBoundingClientRect().top + window.pageYOffset
+              const offsetPosition = elementPosition - navbarHeight
+              window.scrollTo({ top: offsetPosition, behavior: "smooth" })
+            }
+          }}
+          className="group relative text-xs font-semibold bg-card border px-5 py-2 rounded-md transition-all overflow-hidden hover:border-emerald-500/50 shadow-[0_0_0_1px_rgba(0,0,0,0)] hover:shadow-[0_0_0_1px_rgba(16,185,129,0.2)] text-foreground border-border active:scale-95"
         >
-          <Icon icon="lucide:phone" width="14" />
-          <span>{contactInfo.phone}</span>
-        </a>
-        <div className="h-4 w-px hidden lg:block bg-white/10"></div>
-        <button className="group relative text-xs font-semibold bg-card border px-5 py-2 rounded-md transition-all overflow-hidden hover:border-emerald-500/50 shadow-[0_0_0_1px_rgba(0,0,0,0)] hover:shadow-[0_0_0_1px_rgba(16,185,129,0.2)] text-foreground border-border active:scale-95">
           <span className="btn-content-slide">
             <span className="btn-text-original">Book Consultation</span>
             <span className="btn-text-hover text-emerald-300">Book Now →</span>
