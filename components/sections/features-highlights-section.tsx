@@ -1,5 +1,6 @@
 import { Icon } from "../icon"
 import { keyFeatures } from "@/lib/data"
+import { SectionHeader } from "../section-header"
 
 export const FeaturesHighlightsSection = () => {
   return (
@@ -7,14 +8,12 @@ export const FeaturesHighlightsSection = () => {
       <div className="absolute inset-0 bg-background/70 -z-10"></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="mb-16 max-w-3xl">
-          <h2 className="text-3xl md:text-4xl font-medium tracking-tight mb-6 font-serif text-foreground">
-            Key Features <span className="text-emerald-400">Highlights</span>
-          </h2>
-          <p className="text-lg leading-relaxed font-light text-slate-400">
-            Comprehensive capabilities across network automation and security to power your infrastructure management.
-          </p>
-        </div>
+        <SectionHeader
+          badge="Features"
+          badgeColor="emerald"
+          title="Key Features Highlights"
+          description="Comprehensive capabilities across network automation and security to power your infrastructure management."
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="p-8 rounded-2xl border border-border bg-card/80 backdrop-blur-sm">

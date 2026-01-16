@@ -1,4 +1,5 @@
 import { Icon } from "../icon"
+import { SectionHeader } from "../section-header"
 
 export const ServicesSection = () => {
   return (
@@ -6,14 +7,12 @@ export const ServicesSection = () => {
       <div className="absolute inset-0 bg-background/70 -z-10"></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="mb-20 max-w-2xl">
-          <h2 className="text-3xl md:text-4xl font-medium tracking-tight mb-6 font-serif text-foreground">
-            Comprehensive <span className="font-serif text-emerald-400">network solutions.</span>
-          </h2>
-          <p className="text-lg leading-relaxed font-light text-slate-400">
-            Two core modules designed to automate, secure, and manage your network infrastructure. Built for Australian enterprises with multi-vendor support.
-          </p>
-        </div>
+        <SectionHeader
+          badge="Services"
+          badgeColor="emerald"
+          title="Comprehensive network solutions"
+          description="Two core modules designed to automate, secure, and manage your network infrastructure. Built for Australian enterprises with multi-vendor support."
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
           <div className="md:col-span-2 row-span-2 group relative overflow-hidden rounded-2xl border bg-card/80 p-8 hover:border-emerald-500/30 transition-colors duration-500 shadow-lg border-border backdrop-blur-sm">

@@ -1,5 +1,6 @@
 import { Icon } from "../icon"
 import { faqs } from "@/lib/data"
+import { SectionHeader } from "../section-header"
 
 export const FAQSection = () => {
   return (
@@ -7,7 +8,11 @@ export const FAQSection = () => {
       <div className="absolute inset-0 bg-background/70 -z-10"></div>
 
       <div className="max-w-3xl mx-auto px-6 relative z-10">
-        <h2 className="text-2xl font-medium text-foreground mb-12 text-center">Frequently Asked Questions</h2>
+        <SectionHeader
+          badge="FAQ"
+          badgeColor="emerald"
+          title="Frequently Asked Questions"
+        />
         <div className="space-y-4">
           {faqs.map((faq, index) => (
             <details

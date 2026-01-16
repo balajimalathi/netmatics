@@ -1,5 +1,6 @@
 import { Icon } from "../icon"
 import { executiveSummary } from "@/lib/data"
+import { SectionHeader } from "../section-header"
 
 export const ExecutiveSummarySection = () => {
   return (
@@ -7,14 +8,12 @@ export const ExecutiveSummarySection = () => {
       <div className="absolute inset-0 bg-background/70 -z-10"></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="mb-16 max-w-4xl">
-          <h2 className="text-3xl md:text-4xl font-medium tracking-tight mb-6 font-serif text-foreground">
-            {executiveSummary.title}
-          </h2>
-          <p className="text-lg leading-relaxed font-light text-slate-400 mb-8">
-            {executiveSummary.description}
-          </p> 
-        </div>
+        <SectionHeader
+          badge="Overview"
+          badgeColor="emerald"
+          title={executiveSummary.title}
+          description={executiveSummary.description}
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {executiveSummary.valueProps.map((prop, index) => (
