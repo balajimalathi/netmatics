@@ -138,9 +138,9 @@
 
 .inspiration-page {
   font-family: "Inter", sans-serif;
-  background-color: #020204;
+  background-color: var(--background);
   overflow-x: hidden;
-  color: #94a3b8;
+  color: var(--muted-foreground);
 }
 
 .inspiration-page .font-mono {
