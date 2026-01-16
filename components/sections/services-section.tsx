@@ -8,11 +8,10 @@ export const ServicesSection = () => {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div className="mb-20 max-w-2xl">
           <h2 className="text-3xl md:text-4xl font-medium tracking-tight mb-6 font-serif text-foreground">
-            End-to-end <span className="font-serif text-emerald-400">digital transformation.</span>
+            Comprehensive <span className="font-serif text-emerald-400">network solutions.</span>
           </h2>
           <p className="text-lg leading-relaxed font-light text-slate-400">
-            We combine low-code efficiency with custom code power to deliver robust automation ecosystems for Indian and
-            Global businesses.
+            Two core modules designed to automate, secure, and manage your network infrastructure. Built for Australian enterprises with multi-vendor support.
           </p>
         </div>
 
@@ -23,27 +22,26 @@ export const ServicesSection = () => {
               <div className="mb-8">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 rounded-lg border bg-emerald-500/5 text-emerald-400 border-emerald-500/10">
-                    <Icon icon="lucide:bot-message-square" width="24" />
+                    <Icon icon="lucide:network" width="24" />
                   </div>
-                  <h3 className="text-xl font-medium tracking-tight text-foreground">AI Agents &amp; Chatbots</h3>
+                  <h3 className="text-xl font-medium tracking-tight text-foreground">Network Automation</h3>
                 </div>
                 <p className="text-sm leading-relaxed text-slate-400">
-                  24/7 intelligent support for your Website and WhatsApp. Our agents can qualify leads, book appointments,
-                  and handle customer queries instantly using natural language processing.
+                  Automate network configuration, deployment, and operations to reduce manual effort and human error. Deploy changes in seconds, not hours.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-3 mt-4">
                 <div className="px-3 py-2 border border-border rounded bg-muted/40 text-xs text-muted-foreground">
-                  Voice Agents
+                  Device Discovery
                 </div>
                 <div className="px-3 py-2 border border-border rounded bg-muted/40 text-xs text-muted-foreground">
-                  WhatsApp Bots
+                  Config Management
                 </div>
                 <div className="px-3 py-2 border border-border rounded bg-muted/40 text-xs text-muted-foreground">
-                  Lead Gen Agents
+                  Orchestration
                 </div>
                 <div className="px-3 py-2 border border-border rounded bg-muted/40 text-xs text-muted-foreground">
-                  Support Desks
+                  Real-time Monitoring
                 </div>
               </div>
             </div>
@@ -53,19 +51,19 @@ export const ServicesSection = () => {
             <div className="relative z-10">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 rounded-lg border bg-cyan-500/5 text-cyan-400 border-cyan-500/10">
-                  <Icon icon="lucide:workflow" width="24" />
+                  <Icon icon="lucide:shield-check" width="24" />
                 </div>
-                <h3 className="text-xl font-medium tracking-tight text-foreground">Workflow Automation</h3>
+                <h3 className="text-xl font-medium tracking-tight text-foreground">Network Security</h3>
               </div>
               <p className="text-sm leading-relaxed mb-6 text-slate-400">
-                Connect your apps. Eliminate manual data entry. We are experts in Make.com, n8n, and Zapier integration.
+                Protect network infrastructure and data through comprehensive security controls, threat detection, and automated response capabilities.
               </p>
               <div className="flex items-center gap-4 opacity-60 grayscale group-hover:grayscale-0 transition-all duration-500">
-                <Icon icon="logos:google-sheets" width="24" />
+                <Icon icon="lucide:shield-alert" width="24" />
                 <div className="w-8 h-px bg-white/20"></div>
-                <Icon icon="simple-icons:n8n" width="24" className="text-red-400" />
+                <Icon icon="lucide:lock" width="24" />
                 <div className="w-8 h-px bg-white/20"></div>
-                <Icon icon="logos:slack-icon" width="24" />
+                <Icon icon="lucide:eye" width="24" />
               </div>
             </div>
           </div>
@@ -74,12 +72,12 @@ export const ServicesSection = () => {
             <div className="relative z-10">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 rounded-lg border bg-white/5 text-purple-400 border-border">
-                  <Icon icon="lucide:smartphone" width="24" />
+                  <Icon icon="lucide:server" width="24" />
                 </div>
-                <h3 className="text-lg font-medium tracking-tight text-foreground">Web &amp; App Dev</h3>
+                <h3 className="text-lg font-medium tracking-tight text-foreground">Multi-vendor Support</h3>
               </div>
               <p className="text-xs leading-relaxed text-slate-400">
-                Modern React/Next.js websites and React Native mobile apps designed for performance and SEO.
+                Support for Cisco, HPE, Juniper, Dell, Arista, and more. No vendor lock-in.
               </p>
             </div>
           </div>
@@ -88,12 +86,12 @@ export const ServicesSection = () => {
             <div className="relative z-10">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 rounded-lg border bg-white/5 text-pink-400 border-border">
-                  <Icon icon="lucide:palette" width="24" />
+                  <Icon icon="lucide:check-circle-2" width="24" />
                 </div>
-                <h3 className="text-lg font-medium tracking-tight text-foreground">UI/UX &amp; Design</h3>
+                <h3 className="text-lg font-medium tracking-tight text-foreground">Compliance Ready</h3>
               </div>
               <p className="text-xs leading-relaxed text-slate-400">
-                High-converting landing pages, logos, and social media graphics that build trust.
+                Automated compliance verification for PCI-DSS, ISO 27001, and more.
               </p>
             </div>
           </div>
@@ -103,20 +101,48 @@ export const ServicesSection = () => {
             <div className="relative z-10">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 rounded-lg border bg-white/5 text-emerald-400 border-border">
-                  <Icon icon="lucide:code-2" width="24" />
+                  <Icon icon="lucide:activity" width="24" />
                 </div>
-                <h3 className="text-lg font-medium tracking-tight text-foreground">Custom AI Solutions</h3>
+                <h3 className="text-lg font-medium tracking-tight text-foreground">24/7 Monitoring</h3>
               </div>
               <p className="text-sm leading-relaxed text-slate-400 mb-4">
-                Need something unique? We build custom predictive models, OCR systems, and proprietary AI tools tailored
-                to your specific business logic.
+                Always-on visibility into your network health and performance with real-time alerts and historical data retention.
               </p>
               <a
                 href="#contact"
                 className="inline-flex items-center gap-2 text-xs text-emerald-400 hover:text-emerald-300 transition-colors"
               >
-                Discuss your project <Icon icon="lucide:arrow-right" width="12" />
+                Learn more <Icon icon="lucide:arrow-right" width="12" />
               </a>
+            </div>
+
+            
+          </div>
+          <div className="md:col-span-1 lg:col-span-1 group relative overflow-hidden rounded-2xl border bg-card/80 p-8 hover:border-purple-500/30 transition-colors duration-500 shadow-lg border-border backdrop-blur-sm">
+            <div className="relative z-10">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 rounded-lg border bg-white/5 text-purple-400 border-border">
+                  <Icon icon="lucide:server" width="24" />
+                </div>
+                <h3 className="text-lg font-medium tracking-tight text-foreground">Multi-vendor Support</h3>
+              </div>
+              <p className="text-xs leading-relaxed text-slate-400">
+                Support for Cisco, HPE, Juniper, Dell, Arista, and more. No vendor lock-in.
+              </p>
+            </div>
+          </div>
+
+          <div className="md:col-span-1 lg:col-span-1 group relative overflow-hidden rounded-2xl border bg-card/80 p-8 hover:border-pink-500/30 transition-colors duration-500 shadow-lg border-border backdrop-blur-sm">
+            <div className="relative z-10">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2 rounded-lg border bg-white/5 text-pink-400 border-border">
+                  <Icon icon="lucide:check-circle-2" width="24" />
+                </div>
+                <h3 className="text-lg font-medium tracking-tight text-foreground">Compliance Ready</h3>
+              </div>
+              <p className="text-xs leading-relaxed text-slate-400">
+                Automated compliance verification for PCI-DSS, ISO 27001, and more.
+              </p>
             </div>
           </div>
         </div>

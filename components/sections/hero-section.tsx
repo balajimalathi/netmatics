@@ -1,5 +1,4 @@
 import { Icon } from "../icon"
-import { DashboardPreview } from "./dashboard-preview"
 
 type HeroSectionProps = {
   onScrollTo: (target: string) => void
@@ -17,22 +16,22 @@ export const HeroSection = ({ onScrollTo }: HeroSectionProps) => {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-emerald-400"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          <span>The Future of Business Automation</span>
+          <span>Enterprise Network Solutions Platform</span>
         </div>
 
         <h1 className="md:text-8xl leading-[0.95] text-5xl font-medium text-foreground tracking-tight font-newsreader mb-8">
-          Intelligent Systems,
+          Network automation
           <br />
           <span className="bg-clip-text text-transparent font-newsreader bg-gradient-to-r from-emerald-300 via-cyan-300 to-emerald-300">
-            Autonomous Growth.
+            that thinks for you.
           </span>
         </h1>
 
         <p className="leading-relaxed text-base max-w-2xl mx-auto mb-10 font-light text-slate-400">
-          Innoin AI builds bespoke <span className="text-foreground font-medium">AI Agents</span>,{" "}
-          <span className="text-foreground font-medium">Chatbots</span>, and{" "}
-          <span className="text-foreground font-medium">Workflow Automations</span> for enterprises and SMEs. Based in
-          Jaipur, engineering for the world.
+          Deploy, secure, and manage your network infrastructure without the complexity. Built for{" "}
+          <span className="text-foreground font-medium">Australian enterprises</span> with{" "}
+          <span className="text-foreground font-medium">multi-vendor support</span> and{" "}
+          <span className="text-foreground font-medium">enterprise-grade automation</span> and security capabilities.
         </p>
 
         <div className="flex flex-col md:flex-row items-center justify-center gap-5">
@@ -49,16 +48,16 @@ export const HeroSection = ({ onScrollTo }: HeroSectionProps) => {
           </div>
 
           <button
-            onClick={() => onScrollTo("#playground")}
+            onClick={() => onScrollTo("#services")}
             className="group flex transition-all md:w-auto text-sm font-medium bg-card w-full border-0 rounded-md pt-3 pr-6 pb-3 pl-6 gap-x-2 gap-y-2 items-center justify-center hover:text-foreground text-muted-foreground active:scale-95"
           >
             <Icon
-              icon="lucide:play-circle"
+              icon="lucide:network"
               className="text-slate-500 group-hover:text-emerald-400 transition-colors"
               width="16"
             />
             <span className="border-b border-transparent group-hover:border-slate-500 transition-all">
-              Try AI Playground
+              Explore Solutions
             </span>
           </button>
         </div>

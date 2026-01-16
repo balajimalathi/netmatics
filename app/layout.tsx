@@ -19,9 +19,9 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Innoin AI | Enterprise Automation & Solutions",
+  title: "Netmatics | Network Solutions Platform for Australian Enterprises",
   description:
-    "Innoin AI - Premier AI Automation Agency in Jaipur, India. Specializing in AI Agents, Chatbots, Workflow Automation, and Custom Software Solutions.",
+    "Netmatics - Enterprise-grade network automation and security solutions for Australian enterprises. Comprehensive network infrastructure management with multi-vendor support.",
 };
 
 export default function RootLayout({

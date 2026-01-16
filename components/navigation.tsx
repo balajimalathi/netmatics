@@ -1,9 +1,11 @@
+import { contactInfo } from "@/lib/data"
 import { Icon } from "./icon"
 
 const navLinks = [
   { label: "Home", href: "#home", active: true },
+  { label: "Overview", href: "#overview", active: false },
   { label: "Services", href: "#services", active: false },
-  { label: "Process", href: "#process", active: false },
+  { label: "Features", href: "#features", active: false },
   { label: "Contact", href: "#contact", active: false },
 ]
 
@@ -23,9 +25,9 @@ export const Navigation = () => {
           <div className="absolute inset-0 bg-emerald-500/20 blur-md rounded-full group-hover:bg-emerald-500/30 transition-all -z-10"></div>
         </div>
         <div className="flex flex-col">
-          <span className="text-sm tracking-tight font-bold text-foreground leading-none">INNOIN AI</span>
+          <span className="text-sm tracking-tight font-bold text-foreground leading-none">{contactInfo.companyName}</span>
           <span className="text-[9px] tracking-widest text-emerald-500 uppercase font-mono mt-0.5">
-            Automation
+            Network Solutions
           </span>
         </div>
       </a>
@@ -47,13 +49,13 @@ export const Navigation = () => {
 
       <div className="flex items-center gap-4">
         <a
-          href="https://wa.me/917062633555"
+          href="tel:+61280000000"
           target="_blank"
           rel="noopener noreferrer"
           className="hidden lg:flex items-center gap-2 text-[11px] font-medium transition-all text-emerald-400 hover:text-emerald-300 active:scale-95"
         >
-          <Icon icon="lucide:message-circle" width="14" />
-          <span>+91 7062633555</span>
+          <Icon icon="lucide:phone" width="14" />
+          <span>{contactInfo.phone}</span>
         </a>
         <div className="h-4 w-px hidden lg:block bg-white/10"></div>
         <button className="group relative text-xs font-semibold bg-card border px-5 py-2 rounded-md transition-all overflow-hidden hover:border-emerald-500/50 shadow-[0_0_0_1px_rgba(0,0,0,0)] hover:shadow-[0_0_0_1px_rgba(16,185,129,0.2)] text-foreground border-border active:scale-95">
